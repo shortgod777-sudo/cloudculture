@@ -75,3 +75,12 @@ export async function customerSignOut() {
 }
 
 export function hasCustomerSession() { return Boolean(session(customerKey)); }
+
+export function requestPasswordReset(email) {
+  const redirect = new URL('./account.html', location.href);
+  return call('/auth/v1/recover?redirect_to=' + encodeURIComponent(redirect.href), { body: { email } });
+}
+
+export function updateRecoveredPassword(token, password) {
+  return call('/auth/v1/user', { method: 'PUT', token, body: { password } });
+}
