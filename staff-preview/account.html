@@ -30,7 +30,17 @@
         <label>Password<input name="password" type="password" autocomplete="new-password" minlength="12" required></label>
         <button>Create account</button>
       </form>
+      <form id="request-reset" class="panel fields">
+        <h2>Forgot your password?</h2>
+        <label>Email<input name="email" type="email" autocomplete="email" required></label>
+        <button>Send reset link</button>
+      </form>
     </section>
+    <form id="reset-password" class="panel fields" hidden>
+      <h2>Choose a new password</h2>
+      <label>New password<input name="password" type="password" autocomplete="new-password" minlength="12" required></label>
+      <button>Save new password</button>
+    </form>
     <div id="account" hidden>
       <nav class="controls" aria-label="Account actions"><a href="./demo.html">Open demo checkout</a><button type="button" class="secondary" id="sign-out">Sign out</button></nav>
       <section aria-labelledby="subscriptions-heading">
