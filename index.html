@@ -1029,7 +1029,7 @@ a.night-tile:hover{border-color:var(--accent)}
       <div><h4>Company</h4><ul><li><a href="#how">Delivery areas</a></li><li><a href="#faq">FAQ</a></li><li><a href="#">Careers</a></li><li><a href="#contact">Contact</a></li></ul></div>
       <div id="contact"><h4>Contact</h4><ul><li>General support<br><a class="email-link" href="mailto:support@cloudculture.ca">support@cloudculture.ca</a></li><li>Order questions<br><a class="email-link" href="mailto:orders@cloudculture.ca">orders@cloudculture.ca</a></li><li>Mail ships Mon–Fri</li><li>Local courier Mon–Sat · 10 a.m.–8 p.m.</li></ul></div>
     </div>
-    <div class="payrow"><span>Demo payment options</span><b>Interac e-Transfer</b><b>PayPal</b><b>USDC on Base</b></div>
+    <div class="payrow"><span>Demo payment options</span><b>E-transfer</b><b>PayPal</b><b>USDC on Base</b></div>
     <div class="legal">
       <b>BC LCRB Retail Licence No. [PLACEHOLDER]</b> — Must be 19+ to purchase in British Columbia. Delivered only to a verified adult, with ID checked on every order. Mail orders require an adult signature. Keep out of reach of children and pets. Do not drive or operate machinery under the influence. Cannabis can impair judgment and coordination, and may be habit-forming. Consume responsibly. Same-day courier is limited to Surrey and Langley. This is a design prototype; products, prices and licensing shown are placeholders. Prices are in CAD. © 2026 CloudCulture.
     </div>
@@ -1311,9 +1311,9 @@ const FREQS=[['once','One-time order',0],['weekly','Every week',7],['biweekly','
 const freqOf=k=>FREQS.find(f=>f[0]===k);
 const FO=[['mail','📦','Mail delivery','Discreet, tracked, adult signature · Canada-wide','Recommended'],['local','🚚','Local courier','Surrey & Langley · Mon–Sat · 10 a.m.–8 p.m.',''],['pickup','🏪','Pickup','','Coming soon']];
 const PAY={
-  etransfer:{name:'Interac e-Transfer',subtitle:'After placing an order',note:'In a live flow, e-Transfer instructions would appear after the order is placed.'},
+  etransfer:{name:'E-transfer',subtitle:'After placing an order',note:'In a live flow, e-Transfer instructions would appear after the order is placed.'},
   paypal:{name:'PayPal',subtitle:'Demo only',note:'This previews selecting PayPal. No PayPal connection is active.'},
-  usdc:{name:'Crypto',subtitle:'USDC on Base',note:'This previews a payment in USDC on the Base network. Order totals are shown in CAD.'}
+  usdc:{name:'USDC on Base',subtitle:'Demo only',note:'This previews a payment in USDC on the Base network. Order totals are shown in CAD.'}
 };
 const feeOf=f=>f==='mail'?MAILFEE:f==='local'?LOCALFEE:0;
 
