@@ -1,4 +1,4 @@
-import { customerRpc, customerSignIn, customerSignOut, customerSignUp, hasCustomerSession } from './client.mjs';
+import { requestPasswordReset, updateRecoveredPassword, customerRpc, customerSignIn, customerSignOut, customerSignUp, hasCustomerSession } from './client.mjs';
 import { carriers, trackingUrl } from './tracking.mjs';
 
 const $ = id => document.getElementById(id);
@@ -103,10 +103,45 @@ $('sign-out').addEventListener('click', async () => {
   await revoke;
 });
 
+let recoveryToken;
+$('request-reset')?.addEventListener('submit', async event => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const button = form.querySelector('button');
+  button.disabled = true;
+  try {
+    await requestPasswordReset(form.elements.email.value.trim());
+    notice.textContent = 'If your account exists, check your inbox for a reset link.';
+  } catch (error) { showError(error); }
+  finally { button.disabled = false; }
+});
+$('reset-password')?.addEventListener('submit', async event => {
+  event.preventDefault();
+  if (!recoveryToken) return;
+  const form = event.currentTarget;
+  const button = form.querySelector('button');
+  button.disabled = true;
+  try {
+    await updateRecoveredPassword(recoveryToken, form.elements.password.value);
+    recoveryToken = null;
+    form.reset();
+    form.hidden = true;
+    await customerSignOut();
+    render(null);
+    notice.textContent = 'Password updated. Sign in with your new password.';
+  } catch (error) { notice.textContent = error.message; }
+  finally { button.disabled = false; }
+});
 if (location.hash) {
   const params = new URLSearchParams(location.hash.slice(1));
   history.replaceState(null, '', location.pathname);
+  if (params.get('type') === 'recovery' && params.get('access_token') && $('reset-password')) {
+    recoveryToken = params.get('access_token');
+    $('reset-password').hidden = false;
+    $('access').hidden = true;
+    $('reset-password').elements.password.focus();
+  }
   if (params.get('type') === 'signup') notice.textContent = 'Email confirmed. You can sign in.';
   if (params.has('error')) notice.textContent = 'The confirmation link is invalid or has expired.';
 }
-if (hasCustomerSession()) customerRpc('account').then(render).catch(showError);
+if (!recoveryToken && hasCustomerSession()) customerRpc('account').then(render).catch(showError);
