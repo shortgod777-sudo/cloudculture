@@ -1363,7 +1363,12 @@ function renderCart(){
   $$('[data-m]').forEach(b=>b.onclick=()=>{const i=cart[+b.dataset.m];i.q--;if(i.q<1)cart.splice(+b.dataset.m,1);save();renderCart()});
   $$('[data-p]').forEach(b=>b.onclick=()=>{cart[+b.dataset.p].q++;save();renderCart()});
   $('#pa').onclick=()=>{const c=$('#pc').value.trim().toUpperCase();if(!c){promo=null;renderCart();return}if(PROMOS[c]){promo=c;toast('Code applied: '+PROMOS[c].l);}else{promo=null;toast('That code isn\'t valid')}renderCart()};
-  if(!below)$('#chk').onclick=openCheckout;
+  if (!below) {
+  $('#chk').textContent = 'Shop Inspired Cannabis Fleetwood →';
+  $('#chk').onclick = () => {
+    window.location.href = 'https://inspiredcannabis.ca/surrey-fleetwood-online-weed-store/';
+  };
+}
 }
 const openCart=()=>{renderCart();$('#drawer').classList.add('on');$('#scrim').classList.add('on');document.body.classList.add('lock')};
 const closeCart=()=>{$('#drawer').classList.remove('on');$('#scrim').classList.remove('on');document.body.classList.remove('lock')};
