@@ -1001,10 +1001,7 @@ a.night-tile:hover{border-color:var(--accent)}
   </div>
 </section>
 
-<div class="cta">
-  <h2>Skip the line. Get the good stuff delivered.</h2>
-  <a href="https://inspiredcannabis.ca/surrey-fleetwood-online-weed-store/" class="btn">Shop Inspired Cannabis Fleetwood →</a>
-</div>
+
 </main>
 
 <footer>
@@ -1364,11 +1361,8 @@ function renderCart(){
   $$('[data-p]').forEach(b=>b.onclick=()=>{cart[+b.dataset.p].q++;save();renderCart()});
   $('#pa').onclick=()=>{const c=$('#pc').value.trim().toUpperCase();if(!c){promo=null;renderCart();return}if(PROMOS[c]){promo=c;toast('Code applied: '+PROMOS[c].l);}else{promo=null;toast('That code isn\'t valid')}renderCart()};
   if (!below) {
-  $('#chk').textContent = 'Shop Inspired Cannabis Fleetwood →';
-  $('#chk').onclick = () => {
-    window.location.href = 'https://inspiredcannabis.ca/surrey-fleetwood-online-weed-store/';
-  };
-}
+    $('#chk').onclick = openCheckout;
+  }
 }
 const openCart=()=>{renderCart();$('#drawer').classList.add('on');$('#scrim').classList.add('on');document.body.classList.add('lock')};
 const closeCart=()=>{$('#drawer').classList.remove('on');$('#scrim').classList.remove('on');document.body.classList.remove('lock')};
