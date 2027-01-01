@@ -992,7 +992,7 @@ a.night-tile:hover{border-color:var(--accent)}
       <details><summary>How does mail delivery work?</summary><p>Orders ship Monday to Friday within 24 hours in a plain, odour-proof parcel with no branding. You get a tracking number, and delivery takes 2–5 business days in most of Canada. An adult must sign and show ID on delivery.</p></details>
       <details><summary>What's the minimum order and shipping cost?</summary><p>The minimum is $100 per order. Mail shipping is $10 and local courier is $5, both free on orders over $150. Pickup is coming soon.</p></details>
       <details><summary>How do subscriptions work?</summary><p>Choose weekly, every 2 weeks, monthly or every 2 months in your bag. You save 10% on every shipment, and we email a reminder before each parcel ships. Skip, pause or cancel anytime. The $100 minimum applies to each shipment.</p></details>
-      <details><summary>How do I pay?</summary><p>Place your order first, then pay by Interac e-Transfer, PayPal or USDC on Base. E-Transfers go to orders@cloudculture.ca with your order number in the message. We ship, deliver or set your order aside as soon as your payment lands.</p></details>
+      <details><summary>How do I pay?</summary><p>Place your order first, then pay by Interac e-Transfer, PayPal or USDC on Base. E-Transfers go to orders@cloudculture.ca with your order number in the message. PayPal payments go to dedrickkane@outlook.com with your order number in the note. We ship, deliver or set your order aside as soon as your payment lands.</p></details>
       <details><summary>How can I contact Cloud Culture?</summary><p>For general questions, email <a class="email-link" href="mailto:support@cloudculture.ca">support@cloudculture.ca</a>. For checkout or order questions, email <a class="email-link" href="mailto:orders@cloudculture.ca">orders@cloudculture.ca</a>.</p></details>
       <details><summary>What ID do I need?</summary><p>A valid, unexpired government-issued photo ID showing you are of legal age: 19 in most provinces and 21 in Québec. The person on the order must be the one who signs for it.</p></details>
       <details><summary>Is the product lab tested?</summary><p>Yes. Everything we sell is lab tested for potency and contaminants, as required for legal cannabis sale in British Columbia. Potency details are on each product card.</p></details>
@@ -1295,7 +1295,7 @@ const freqOf=k=>FREQS.find(f=>f[0]===k);
 const FO=[['mail','📦','Mail delivery','Discreet, tracked, adult signature · Canada-wide','Recommended'],['local','🚚','Local courier','Surrey & Langley · Mon–Sat · 10 a.m.–8 p.m.',''],['pickup','🏪','Pickup','','Coming soon']];
 const PAY={
   etransfer:{name:'E-transfer',subtitle:'After placing an order',note:'Pay after placing your order. Send your Interac e-Transfer to orders@cloudculture.ca and include your order number in the message.'},
-  paypal:{name:'PayPal',subtitle:'After placing an order',note:"Pay after placing your order. We'll send a PayPal payment request to your email."},
+  paypal:{name:'PayPal',subtitle:'After placing an order',note:'Pay after placing your order. Send your PayPal payment to dedrickkane@outlook.com and include your order number in the note.'},
   usdc:{name:'USDC on Base',subtitle:'On the Base network',note:'Pay after placing your order in USDC on Base. Order totals are shown in CAD.'}
 };
 const feeOf=f=>f==='mail'?MAILFEE:f==='local'?LOCALFEE:0;
