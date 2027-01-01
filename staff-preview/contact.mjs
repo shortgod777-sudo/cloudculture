@@ -22,7 +22,7 @@ form.addEventListener('submit', async event => {
       if (!response.ok) throw new Error(data.error);
     }
     form.reset();
-    status.textContent = 'Message saved in the demo inbox.';
+    status.textContent = "Message sent. We'll get back to you soon.";
   } catch (error) {
     status.textContent = error.message;
   } finally {

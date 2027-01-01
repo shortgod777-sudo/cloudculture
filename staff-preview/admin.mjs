@@ -140,7 +140,7 @@ function subscriptionCard(sub) {
     const actions = sub.status === 'paused' ? ['resume','skip','cancel'] : ['pause','skip','cancel'];
     for (const action of actions) {
       const button = actionButton(action === 'skip' ? 'Skip next' : label(action), async () => {
-        if (action === 'cancel' && !window.confirm('Cancel future demo orders for this subscription?')) return 'Subscription left active as configured.';
+        if (action === 'cancel' && !window.confirm('Cancel future orders for this subscription?')) return 'Subscription left active as configured.';
         await request('subscriptions/' + sub.id,'PATCH',{ action });
       }, action === 'cancel' ? 'secondary' : undefined);
       controls.append(button);
@@ -216,7 +216,7 @@ $('#run-due').onclick = async () => {
   try {
     const result = await request('run-due', 'POST');
     await refresh();
-    status.textContent = `${result.created} due demo orders created.`;
+    status.textContent = `${result.created} due orders created.`;
   } catch (error) { status.textContent = error.message; }
 };
 $('#lock').onclick = async () => {

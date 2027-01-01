@@ -47,7 +47,7 @@ function subscriptionCard(sub) {
   for (const action of sub.status === 'active' ? ['pause', 'skip', 'cancel'] : ['resume', 'cancel']) {
     const button = text('button', actions[action], 'secondary');
     button.addEventListener('click', async () => {
-      if (action === 'cancel' && !confirm('Cancel future sample orders for this subscription?')) return;
+      if (action === 'cancel' && !confirm('Cancel future orders for this subscription?')) return;
       for (const control of controls.children) control.disabled = true;
       try {
         await customerRpc('subscription_update', { id: sub.id, decision: action });
@@ -67,7 +67,7 @@ function render(account) {
   $('account').hidden = !account;
   const orders = account?.orders ?? [];
   const subscriptions = account?.subscriptions ?? [];
-  $('orders').replaceChildren(...(orders.length ? orders.map(orderCard) : [text('p', 'No sample orders yet.', 'muted')]));
+  $('orders').replaceChildren(...(orders.length ? orders.map(orderCard) : [text('p', 'No orders yet.', 'muted')]));
   $('subscriptions').replaceChildren(...(subscriptions.length ? subscriptions.map(subscriptionCard) : [text('p', 'No subscriptions yet.', 'muted')]));
 }
 
