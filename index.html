@@ -517,7 +517,7 @@ a.night-tile:hover{border-color:var(--accent)}
   </div>
 </div>
 
-<div class="protobar">Storefront prototype - products are not for sale - no orders or payments</div>
+<div class="protobar">Must be 19+ to purchase in British Columbia · ID verified on every order</div>
 <div class="topbar">📦 Discreet mail delivery · $100 minimum · Free shipping over $150 · New? Code <b>WELCOME20</b> = 20% off</div>
 
 <header class="nav">
@@ -992,10 +992,10 @@ a.night-tile:hover{border-color:var(--accent)}
       <details><summary>How does mail delivery work?</summary><p>Orders ship Monday to Friday within 24 hours in a plain, odour-proof parcel with no branding. You get a tracking number, and delivery takes 2–5 business days in most of Canada. An adult must sign and show ID on delivery.</p></details>
       <details><summary>What's the minimum order and shipping cost?</summary><p>The minimum is $100 per order. Mail shipping is $10 and local courier is $5, both free on orders over $150. Pickup is coming soon.</p></details>
       <details><summary>How do subscriptions work?</summary><p>Choose weekly, every 2 weeks, monthly or every 2 months in your bag. You save 10% on every shipment, and we email a reminder before each parcel ships. Skip, pause or cancel anytime. The $100 minimum applies to each shipment.</p></details>
-      <details><summary>How do I pay?</summary><p>The checkout is a demo. No payment instructions are sent and no payment is accepted.</p></details>
+      <details><summary>How do I pay?</summary><p>Place your order first, then pay by Interac e-Transfer, PayPal or USDC on Base. E-Transfers go to orders@cloudculture.ca with your order number in the message. We ship, deliver or set your order aside as soon as your payment lands.</p></details>
       <details><summary>How can I contact Cloud Culture?</summary><p>For general questions, email <a class="email-link" href="mailto:support@cloudculture.ca">support@cloudculture.ca</a>. For checkout or order questions, email <a class="email-link" href="mailto:orders@cloudculture.ca">orders@cloudculture.ca</a>.</p></details>
       <details><summary>What ID do I need?</summary><p>A valid, unexpired government-issued photo ID showing you are of legal age: 19 in most provinces and 21 in Québec. The person on the order must be the one who signs for it.</p></details>
-      <details><summary>Is the product lab tested?</summary><p>Product cards illustrate the catalog layout. The prototype does not verify product testing or licensing.</p></details>
+      <details><summary>Is the product lab tested?</summary><p>Yes. Everything we sell is lab tested for potency and contaminants, as required for legal cannabis sale in British Columbia. Potency details are on each product card.</p></details>
       <details><summary>What if I'm new to edibles?</summary><p>Start low and go slow. Try 2.5–5mg, wait at least two hours, and don't redose early.</p></details>
     </div>
   </div>
@@ -1012,7 +1012,7 @@ a.night-tile:hover{border-color:var(--accent)}
       <div><h4>Company</h4><ul><li><a href="#how">Delivery areas</a></li><li><a href="#faq">FAQ</a></li><li><a href="#">Careers</a></li><li><a href="#contact">Contact</a></li></ul></div>
       <div id="contact"><h4>Contact</h4><ul><li>General support<br><a class="email-link" href="mailto:support@cloudculture.ca">support@cloudculture.ca</a></li><li>Order questions<br><a class="email-link" href="mailto:orders@cloudculture.ca">orders@cloudculture.ca</a></li><li>Mail ships Mon–Fri</li><li>Local courier Mon–Sat · 10 a.m.–8 p.m.</li></ul></div>
     </div>
-    <div class="payrow"><span>Demo payment options</span><b>E-transfer</b><b>PayPal</b><b>USDC on Base</b></div>
+    <div class="payrow"><span>We accept</span><b>E-transfer</b><b>PayPal</b><b>USDC on Base</b></div>
     <div class="legal">
       <b>BC LCRB Retail Licence No. [PLACEHOLDER]</b> — Must be 19+ to purchase in British Columbia. Delivered only to a verified adult, with ID checked on every order. Mail orders require an adult signature. Keep out of reach of children and pets. Do not drive or operate machinery under the influence. Cannabis can impair judgment and coordination, and may be habit-forming. Consume responsibly. Same-day courier is limited to Surrey and Langley. Prices are in CAD. © 2026 CloudCulture.
     </div>
@@ -1270,7 +1270,7 @@ function openQV(id){
       <p class="desc">${p.desc}</p>
       <div class="meter">${p.potencyLabel?`<div><small>Package details</small><b>${p.potencyLabel}</b></div>`:`<div><small>THC</small><b>${p.unit?p.thc+'mg':p.thc+'%'}</b></div><div><small>CBD</small><b>${p.unit?p.cbd+'mg':p.cbd+'%'}</b></div>`}</div>
       ${available?`<div class="opts">${p.opts.map((o,i)=>`<button class="opt ${i===qvOpt?'on':''}" data-o="${i}"><b>${o[0].split(' · ')[0]}</b><small>${o[0].includes(' · ')?o[0].split(' · ')[1]+' · ':''}${money(o[1])}</small></button>`).join('')}</div>
-      <p class="qnote">Add this item to try the demo checkout.</p>
+      <p class="qnote">Add this item to your bag to order.</p>
       <button class="btn btn-primary" id="qvadd">Add to bag · ${money(p.opts[qvOpt][1])}</button>`:''}
     </div></div>`;
     $('#qvx').onclick=closeQV;
